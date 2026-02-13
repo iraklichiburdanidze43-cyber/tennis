@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Match Rules</title>
+<style>
+body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: linear-gradient(135deg, #1f1c2c, #928dab);
+    color: white;
+    text-align: center;
+}
+
+.container {
+    padding: 30px;
+    animation: fadeIn 1s ease-in-out;
+}
+
+h1 {
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin-top: 20px;
+}
+
+button {
+    padding: 15px 35px;
+    font-size: 1rem;
+    border-radius: 30px;
+    border: none;
+    margin: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.agree {
+    background: white;
+    color: #1f1c2c;
+    font-weight: bold;
+}
+
+.disagree {
+    background: rgba(255,255,255,0.3);
+    color: white;
+    position: absolute;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px);}
+    to { opacity: 1; transform: translateY(0);}
+}
+</style>
+</head>
+<body>
+<div class="container">
+    <h1>Match Conditions 🏓</h1>
+
+    <p>
+        If I win → I’ll tell you when we’re watching Silent Hill 🎬<br><br>
+        If I lose → Never mind. (Because I don’t lose 😎)
+    </p>
+
+    <button class="agree" onclick="location.href='final.html'">Agree 😌</button>
+    <button class="disagree" id="disBtn">Disagree 🙄</button>
+</div>
+
+<script>
+const disBtn = document.getElementById("disBtn");
+
+function moveButton() {
+    const x = Math.random() * (window.innerWidth - 120);
+    const y = Math.random() * (window.innerHeight - 80);
+    disBtn.style.left = x + "px";
+    disBtn.style.top = y + "px";
+}
+
+disBtn.addEventListener("mouseover", moveButton);
+disBtn.addEventListener("touchstart", moveButton);
+</script>
+</body>
+</html>
